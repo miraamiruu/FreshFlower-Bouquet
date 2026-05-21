@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleuré Milano - Fresh Flower Bouquet</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fffaf7;
+      overflow-x: hidden;
+    }
+
+    .blur-bg {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 9999px;
+      filter: blur(120px);
+      z-index: -1;
+    }
+
+    .blur1 {
+      background: rgba(255, 182, 193, 0.35);
+      top: -100px;
+      left: -100px;
+    }
+
+    .blur2 {
+      background: rgba(255, 218, 185, 0.3);
+      bottom: -100px;
+      right: -100px;
+    }
+    /* =========================
+   GLOBAL ANIMATION
+========================= */
+
+* {
+  transition: all 0.3s ease;
+}
+
+section {
+  scroll-margin-top: 120px;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f9c5d1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+.product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(255,255,255,0.15),
+    transparent
+  );
+  opacity: 0;
+  transition: 0.4s;
+  z-index: 1;
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.product-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow:
+    0 25px 50px rgba(255, 182, 193, 0.2);
+}
+
+/* =========================
+   IMAGE EFFECT
+========================= */
+
+.product-card img,
+#about img,
+#home img {
+  transition: 0.5s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+
+/* =========================
+   BUTTON EFFECT
+========================= */
+
+button,
+a {
+  transition: all 0.3s ease;
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* =========================
+   GLASSMORPHISM
+========================= */
+
+#checkoutModal .bg-white,
+#wishlistModal .bg-white,
+#receiptModal .bg-white {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(18px);
+}
+
+/* =========================
+   INPUT FOCUS
+========================= */
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #f9a8d4 !important;
+  box-shadow:
+    0 0 0 4px rgba(249,168,212,0.2);
+}
+
+/* =========================
+   HERO TEXT EFFECT
+========================= */
+
+#home h1 {
+  background: linear-gradient(
+    to right,
+    #4b3b35,
+    #ff8fb1
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+section h2 {
+  letter-spacing: -1px;
+}
+
+/* =========================
+   CARD SHADOW
+========================= */
+
+.bg-white {
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.04);
+}
+
+/* =========================
+   NAVBAR EFFECT
+========================= */
+
+nav {
+  backdrop-filter: blur(20px);
+}
+
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #f9a8d4;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   MODAL ANIMATION
+========================= */
+
+#checkoutModal,
+#wishlistModal,
+#receiptModal {
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================
+   FLOATING ANIMATION
+========================= */
+
+.blur1,
+.blur2 {
+  animation: floating 8s ease-in-out infinite;
+}
+
+@keyframes floating {
+
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* =========================
+   REVIEW CARD
+========================= */
+
+#review .bg-white:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 20px 40px rgba(255,182,193,0.18);
+}
+
+/* =========================
+   FAQ EFFECT
+========================= */
+
+#faq .bg-white:hover {
+  transform: scale(1.02);
+  border-color: #f9a8d4;
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+
+#about img:hover {
+  transform: scale(1.03);
+}
+
+/* =========================
+   CHECKOUT RECEIPT
+========================= */
+
+#receiptModal .bg-white {
+  animation: popUp 0.35s ease;
+}
+
+@keyframes popUp {
+
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  #home h1,
+  section h2 {
+    font-size: 2.7rem !important;
+    line-height: 1.1;
+  }
+
+  .product-card {
+    min-width: 85%;
+  }
+
+  nav {
+    padding-inline: 10px;
+  }
+
+}
+/* =========================
+   PREMIUM AESTHETIC UPGRADE
+========================= */
+
+/* soft background glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(255,192,203,0.18), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(255,228,196,0.18), transparent 35%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* smooth loading */
+body {
+  animation: pageFade 0.8s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   NAVBAR LUXURY
+========================= */
+
+nav {
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  box-shadow:
+    0 10px 30px rgba(255,182,193,0.08);
+}
+
+nav h1 {
+  background: linear-gradient(
+    to right,
+    #4b3b35,
+    #ff8fb1
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* navbar hover bubble */
+nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+nav a:hover {
+  background: rgba(255,192,203,0.15);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+#home {
+  position: relative;
+}
+
+#home::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  top: 20%;
+  width: 180px;
+  height: 180px;
+  background: rgba(255,192,203,0.15);
+  filter: blur(90px);
+  border-radius: 999px;
+  z-index: -1;
+}
+
+/* hero card */
+#home .bg-white\/70 {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow:
+    0 25px 50px rgba(255,182,193,0.18);
+}
+
+#home .bg-white\/70:hover {
+  transform: translateY(-10px) rotate(-1deg);
+}
+
+/* =========================
+   PRODUCT SECTION
+========================= */
+
+#productContainer {
+  padding-bottom: 20px;
+}
+
+/* glass effect card */
+.product-card {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.95),
+      rgba(255,245,247,0.92)
+    );
+
+  backdrop-filter: blur(18px);
+
+  border:
+    1px solid rgba(255,255,255,0.6);
+
+  box-shadow:
+    0 15px 40px rgba(255,182,193,0.12);
+
+  position: relative;
+}
+
+/* glowing border */
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 35px;
+  padding: 1px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,182,193,0.5),
+      transparent,
+      rgba(255,218,185,0.5)
+    );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.product-card:hover::after {
+  opacity: 1;
+}
+
+.product-card:hover {
+  transform:
+    translateY(-14px)
+    scale(1.03);
+
+  box-shadow:
+    0 30px 60px rgba(255,182,193,0.22);
+}
+
+/* image cinematic effect */
+.product-card img {
+  filter: saturate(1.05);
+}
+
+.product-card:hover img {
+  transform: scale(1.12);
+  filter:
+    saturate(1.15)
+    brightness(1.03);
+}
+
+/* product title */
+.product-card h3 {
+  transition: 0.3s;
+}
+
+.product-card:hover h3 {
+  color: #ff7aa8;
+}
+
+/* =========================
+   BUTTON STYLE
+========================= */
+
+button,
+a[class*="bg-"] {
+  position: relative;
+  overflow: hidden;
+}
+
+/* shiny effect */
+button::before,
+a[class*="bg-"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      120deg,
+      transparent,
+      rgba(255,255,255,0.5),
+      transparent
+    );
+
+  transition: 0.7s;
+}
+
+button:hover::before,
+a[class*="bg-"]::before {
+  left: 130%;
+}
+
+button:hover {
+  box-shadow:
+    0 15px 30px rgba(255,182,193,0.2);
+}
+
+/* =========================
+   FILTER BUTTON
+========================= */
+
+.filter-btn {
+  backdrop-filter: blur(10px);
+}
+
+.filter-btn:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================
+   FLOWER MEANING CARDS
+========================= */
+
+#meaning .bg-white {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.95),
+      rgba(255,245,247,0.92)
+    );
+
+  backdrop-filter: blur(15px);
+}
+
+#meaning .bg-white:hover {
+  transform:
+    translateY(-10px)
+    rotate(-1deg);
+
+  box-shadow:
+    0 20px 45px rgba(255,182,193,0.18);
+}
+
+/* emoji bounce */
+#meaning .text-5xl {
+  transition: 0.3s;
+}
+
+#meaning .bg-white:hover .text-5xl {
+  transform: scale(1.25) rotate(10deg);
+}
+
+/* =========================
+   REVIEW SECTION
+========================= */
+
+#review .bg-white {
+  position: relative;
+  overflow: hidden;
+}
+
+#review .bg-white::before {
+  content: "❝";
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  font-size: 120px;
+  color: rgba(255,192,203,0.12);
+  font-weight: bold;
+}
+
+#review .bg-white:hover {
+  transform:
+    translateY(-10px)
+    scale(1.02);
+}
+
+/* =========================
+   FAQ
+========================= */
+
+#faq .bg-white {
+  transition: 0.35s;
+}
+
+#faq .bg-white:hover {
+  background: linear-gradient(
+    to right,
+    #fff,
+    #fff5f7
+  );
+
+  padding-left: 38px;
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+
+.bg-gradient-to-r {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-gradient-to-r::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.18);
+  border-radius: 999px;
+  top: -120px;
+  right: -100px;
+  filter: blur(30px);
+}
+
+/* =========================
+   INPUT MODERN STYLE
+========================= */
+
+input,
+textarea,
+select {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: #f9a8d4 !important;
+}
+
+/* =========================
+   CHECKOUT MODAL
+========================= */
+
+#checkoutModal .bg-white,
+#wishlistModal .bg-white,
+#receiptModal .bg-white {
+  border:
+    1px solid rgba(255,255,255,0.6);
+
+  box-shadow:
+    0 30px 60px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 45%);
+
+  pointer-events: none;
+}
+
+footer h2 {
+  letter-spacing: 1px;
+}
+
+/* =========================
+   FLOATING EFFECT
+========================= */
+
+.product-card:nth-child(odd) {
+  animation: floatCard 5s ease-in-out infinite;
+}
+
+.product-card:nth-child(even) {
+  animation: floatCard2 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes floatCard2 {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* =========================
+   MOBILE PREMIUM
+========================= */
+
+@media (max-width: 768px) {
+
+  #home {
+    padding-top: 120px;
+  }
+
+  #home h1 {
+    font-size: 3rem !important;
+  }
+
+  section h2 {
+    font-size: 2.7rem !important;
+  }
+
+  .product-card {
+    min-width: 88%;
+  }
+
+  #home .bg-white\/70 {
+    padding: 18px;
+  }
+
+}
+/* FIX BUTTON CLICK */
+
+.product-card {
+  position: relative;
+  z-index: 1;
+}
+
+.product-card::before,
+.product-card::after {
+  pointer-events: none;
+}
+
+/* tombol bisa dipencet */
+.product-card button {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+/* biar image juga gak nutup */
+.product-card img {
+  position: relative;
+  z-index: 1;
+}
+/* FIX CUSTOM BUTTON */
+
+#custom {
+  position: relative;
+  z-index: 1;
+}
+
+#custom::before,
+#custom::after {
+  pointer-events: none;
+}
+
+#custom button {
+  position: relative;
+  z-index: 50;
+  pointer-events: auto;
+}
+  </style>
+</head>
+<body class="text-[#4b3b35]">
+
+  <div class="blur-bg blur1"></div>
+  <div class="blur-bg blur2"></div>
+
+<!-- Navbar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-pink-100 shadow-sm">
+
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+
+    <!-- Logo -->
+    <div>
+      <h1 class="text-2xl md:text-3xl font-black">
+        Fleuré Milano
+      </h1>
+
+      <p class="text-xs md:text-sm text-gray-500">
+        Fresh Flower Shop
+      </p>
+    </div>
+
+    <!-- Menu -->
+    <div class="hidden lg:flex items-center gap-6 font-medium text-sm">
+
+      <a href="#home" class="hover:text-pink-400 transition">
+        Home
+      </a>
+
+      <a href="#collection" class="hover:text-pink-400 transition">
+        Collection
+      </a>
+
+      <a href="#custom" class="hover:text-pink-400 transition">
+        Custom Bouquet
+      </a>
+
+      <a href="#review" class="hover:text-pink-400 transition">
+        Customer Review
+      </a>
+
+      <a href="#meaning" class="hover:text-pink-400 transition">
+        Flower Meaning
+      </a>
+
+      <a href="#faq" class="hover:text-pink-400 transition">
+        FAQ
+      </a>
+
+      <a href="#about" class="hover:text-pink-400 transition">
+        About Us
+      </a>
+
+      <!-- Wishlist -->
+      <button
+        onclick="openWishlist()"
+        class="bg-pink-100 text-pink-500 px-5 py-3 rounded-full shadow hover:scale-105 transition"
+      >
+        Wishlist ♡
+      </button>
+
+    </div>
+
+    <!-- Cart -->
+    <button
+      onclick="openCheckout()"
+      id="cartBtn"
+      class="bg-[#4b3b35] text-white px-5 py-3 rounded-full shadow-lg hover:scale-105 transition whitespace-nowrap"
+    >
+      Cart (0)
+    </button>
+
+  </div>
+
+</nav>
+
+  <!-- Hero -->
+  <section id="home" class="min-h-screen flex items-center pt-32 px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+
+      <div>
+        <span class="bg-pink-100 text-pink-500 px-5 py-2 rounded-full text-sm font-semibold">
+          Beautiful Flowers for Every Moment
+        </span>
+
+        <h1 class="text-5xl md:text-7xl font-black leading-tight mt-8">
+         Blooming Moments
+  <br />
+  Wrapped with
+  <br />
+  Love 🌷
+        </h1>
+
+        <p class="mt-8 text-lg text-[#75645d] leading-relaxed max-w-xl">
+       Koleksi bouquet aesthetic dengan nuansa manis, elegan, dan hangat untuk setiap momen spesialmu.
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="#collection" class="bg-[#4b3b35] text-white px-8 py-4 rounded-full shadow-xl hover:scale-105 transition">
+            Shop Now
+          </a>
+
+          <a href="#collection" class="bg-white border border-pink-100 px-8 py-4 rounded-full shadow-lg hover:bg-pink-50 transition">
+  Explore Collection
+</a>
+        </div>
+      </div>
+
+      <div class="relative flex justify-center">
+        <div class="bg-white/70 backdrop-blur-xl rounded-[40px] p-6 shadow-2xl border border-pink-100 max-w-md">
+          <img src="Tokofix.png"
+            class="w-full h-[420px] object-cover rounded-[30px]"
+          />
+
+          <div class="mt-5 flex justify-between items-center">
+            <div>
+             <h3 class="text-2xl font-bold">Welcome to Fleuré Milano</h3>
+             <p class="text-gray-500">Where every flower tells a story 🌸</p>
+            </div>
+
+            <span class="bg-pink-100 text-pink-500 px-4 py-2 rounded-full text-sm font-semibold">
+               Our Store
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product -->
+  <section id="collection" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16">
+        <p class="uppercase tracking-[6px] text-pink-400 text-sm font-semibold">
+          Flower Collection
+        </p>
+
+        <h2 class="text-5xl font-black mt-4">
+          Choose Your Bouquet 🌷
+        </h2>
+      </div>
+<div class="flex gap-4 overflow-x-auto pb-4 mb-10 justify-center">
+
+  <button onclick="filterProducts('all', this)"
+    class="filter-btn bg-[#4b3b35] text-white px-6 py-3 rounded-full transition">
+    All
+  </button>
+
+  <button onclick="filterProducts('graduation', this)"
+    class="filter-btn bg-white border border-pink-100 px-6 py-3 rounded-full hover:bg-pink-50 transition">
+    Graduation
+  </button>
+
+  <button onclick="filterProducts('birthday', this)"
+    class="filter-btn bg-white border border-pink-100 px-6 py-3 rounded-full hover:bg-pink-50 transition">
+    Birthday
+  </button>
+
+  <button onclick="filterProducts('anniversary', this)"
+    class="filter-btn bg-white border border-pink-100 px-6 py-3 rounded-full hover:bg-pink-50 transition">
+    Anniversary
+  </button>
+
+  <button onclick="filterProducts('wedding', this)"
+    class="filter-btn bg-white border border-pink-100 px-6 py-3 rounded-full hover:bg-pink-50 transition">
+    Wedding
+  </button>
+
+</div>
+
+<div id="productContainer"
+class="flex gap-8 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide">
+
+  <!-- ================= GRADUATION ================= -->
+
+  <div id="rosy-achievement"
+  data-category="graduation"
+  class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+    <div class="p-5">
+      <img
+      src="Rosy.jpeg"
+            class="w-full h-[250px] object-cover rounded-[25px]" />
+    </div>
+
+    <div class="px-6 pb-6">
+
+      <h3 class="text-2xl font-black">
+        Rosy Achievement
+      </h3>
+
+      <p class="text-pink-500 font-bold mt-2">
+        Rp189.000
+      </p>
+
+      <p class="mt-4 text-sm text-gray-600">
+        Bouquet mawar aesthetic untuk hadiah wisuda spesial.
+      </p>
+
+      <button
+      onclick="addToCart('Rosy Achievement',189000)"
+      class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+        + Add To Cart
+
+      </button>
+
+      <button
+      onclick="addToWishlist('Rosy Achievement')"
+      class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+        Save to Wishlist ♡
+
+      </button>
+
+    </div>
+  </div>
+
+  <!-- 2 -->
+
+  <div id="golden-future"
+  data-category="graduation"
+  class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+    <div class="p-5">
+      <img
+      src="Golden.jpeg"
+      class="w-full h-[250px] object-cover rounded-[25px]" />
+    </div>
+
+    <div class="px-6 pb-6">
+
+      <h3 class="text-2xl font-black">
+        Golden Future
+      </h3>
+
+      <p class="text-pink-500 font-bold mt-2">
+        Rp169.000
+      </p>
+
+      <p class="mt-4 text-sm text-gray-600">
+        Bouquet sunflower warm aesthetic untuk wisuda.
+      </p>
+
+      <button
+      onclick="addToCart('Golden Future',169000)"
+      class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+        + Add To Cart
+
+      </button>
+
+      <button
+      onclick="addToWishlist('Golden Future')"
+      class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+        Save to Wishlist ♡
+
+      </button>
+
+    </div>
+  </div>
+
+  <!-- 3 -->
+
+  <div id="sweet-ceremony"
+  data-category="graduation"
+  class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+    <div class="p-5">
+      <img
+      src="Sweet.jpeg"
+      class="w-full h-[250px] object-cover rounded-[25px]" />
+    </div>
+
+    <div class="px-6 pb-6">
+
+      <h3 class="text-2xl font-black">
+        Sweet Ceremony
+      </h3>
+
+      <p class="text-pink-500 font-bold mt-2">
+        Rp159.000
+      </p>
+
+      <p class="mt-4 text-sm text-gray-600">
+        Baby breath bouquet aesthetic dengan nuansa soft elegant.
+      </p>
+
+      <button
+      onclick="addToCart('Sweet Ceremony',159000)"
+      class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+        + Add To Cart
+
+      </button>
+
+      <button
+      onclick="addToWishlist('Sweet Ceremony')"
+      class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+        Save to Wishlist ♡
+
+      </button>
+
+    </div>
+  </div>
+
+  <!-- 4 -->
+
+  <div id="blooming-success"
+  data-category="graduation"
+  class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+    <div class="p-5">
+      <img
+      src="Blooming.jpeg"
+      class="w-full h-[250px] object-cover rounded-[25px]" />
+    </div>
+
+    <div class="px-6 pb-6">
+
+      <h3 class="text-2xl font-black">
+        Blooming Success
+      </h3>
+
+      <p class="text-pink-500 font-bold mt-2">
+        Rp179.000
+      </p>
+
+      <p class="mt-4 text-sm text-gray-600">
+        Tulip bouquet aesthetic dengan style Swiss florist.
+      </p>
+
+      <button
+      onclick="addToCart('Blooming Success',179000)"
+      class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+        + Add To Cart
+
+      </button>
+
+      <button
+      onclick="addToWishlist('Blooming Success')"
+      class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+        Save to Wishlist ♡
+
+      </button>
+
+    </div>
+  </div>
+
+<!-- ================= BIRTHDAY ================= -->
+
+<div id="tulip-dream"
+data-category="birthday"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+  <div class="p-5">
+    <img
+    src="Tulip.jpeg"
+    class="w-full h-[250px] object-cover rounded-[25px]" />
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <h3 class="text-2xl font-black">
+      Tulip Dream
+    </h3>
+
+    <p class="text-pink-500 font-bold mt-2">
+      Rp179.000
+    </p>
+
+    <p class="mt-4 text-sm text-gray-600">
+      Bouquet tulip pastel dengan nuansa soft birthday aesthetic.
+    </p>
+
+    <button
+    onclick="addToCart('Tulip Dream',179000)"
+    class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+      + Add To Cart
+
+    </button>
+
+    <button
+    onclick="addToWishlist('Tulip Dream')"
+    class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+      Save to Wishlist ♡
+
+    </button>
+
+  </div>
+</div>
+
+<div id="happy-daisy"
+data-category="birthday"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+  <div class="p-5">
+    <img
+    src="Happy.jpeg"
+    class="w-full h-[250px] object-cover rounded-[25px]" />
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <h3 class="text-2xl font-black">
+      Happy Daisy
+    </h3>
+
+    <p class="text-pink-500 font-bold mt-2">
+      Rp159.000
+    </p>
+
+    <p class="mt-4 text-sm text-gray-600">
+      Gerbera bouquet colorful dengan vibes cheerful dan manis.
+    </p>
+
+    <button
+    onclick="addToCart('Happy Daisy',159000)"
+    class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+      + Add To Cart
+
+    </button>
+
+    <button
+    onclick="addToWishlist('Happy Daisy')"
+    class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+      Save to Wishlist ♡
+
+    </button>
+
+  </div>
+</div>
+
+<div id="sweet-blossom"
+data-category="birthday"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+  <div class="p-5">
+    <img
+    src="Blossom.jpeg"
+    class="w-full h-[250px] object-cover rounded-[25px]" />
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <h3 class="text-2xl font-black">
+      Sweet Blossom
+    </h3>
+
+    <p class="text-pink-500 font-bold mt-2">
+      Rp169.000
+    </p>
+
+    <p class="mt-4 text-sm text-gray-600">
+      Carnation bouquet aesthetic dengan sentuhan feminin elegan.
+    </p>
+
+    <button
+    onclick="addToCart('Sweet Blossom',169000)"
+    class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+      + Add To Cart
+
+    </button>
+
+    <button
+    onclick="addToWishlist('Sweet Blossom')"
+    class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+      Save to Wishlist ♡
+
+    </button>
+
+  </div>
+</div>
+
+<div id="peachy-bloom"
+data-category="birthday"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+  <div class="p-5">
+    <img
+    src="Peachy.jpeg"
+    class="w-full h-[250px] object-cover rounded-[25px]" />
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <h3 class="text-2xl font-black">
+      Peachy Bloom
+    </h3>
+
+    <p class="text-pink-500 font-bold mt-2">
+      Rp189.000
+    </p>
+
+    <p class="mt-4 text-sm text-gray-600">
+      Bouquet peach rose aesthetic dengan nuansa soft dan cheerful birthday vibes.
+    </p>
+
+    <button
+    onclick="addToCart('Peachy Bloom',189000)"
+    class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+      + Add To Cart
+
+    </button>
+
+    <button
+    onclick="addToWishlist('Peachy Bloom')"
+    class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+      Save to Wishlist ♡
+
+    </button>
+
+  </div>
+</div>
+
+<!-- ================= ANNIVERSARY ================= -->
+
+<div id="eternal-love"
+data-category="anniversary"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+  <div class="p-5">
+    <img
+    src="Eternal.jpeg"
+    class="w-full h-[250px] object-cover rounded-[25px]" />
+  </div>
+
+  <div class="px-6 pb-6">
+
+    <h3 class="text-2xl font-black">
+      Eternal Love
+    </h3>
+
+    <p class="text-pink-500 font-bold mt-2">
+      Rp229.000
+    </p>
+
+    <p class="mt-4 text-sm text-gray-600">
+      Red rose bouquet premium dengan kesan romantic dan elegant untuk anniversary spesial.
+    </p>
+
+    <button
+    onclick="addToCart('Eternal Love',229000)"
+    class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
+      + Add To Cart
+
+    </button>
+
+    <button
+    onclick="addToWishlist('Eternal Love')"
+    class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+      Save to Wishlist ♡
+
+    </button>
+
+  </div>
+</div>
+
+<div id="white-romance"
+data-category="anniversary"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+<div class="p-5">
+<img
+src="White.jpeg"
+class="w-full h-[250px] object-cover rounded-[25px]" />
+</div>
+
+<div class="px-6 pb-6">
+
+<h3 class="text-2xl font-black">
+White Romance
+</h3>
+
+<p class="text-pink-500 font-bold mt-2">
+Rp219.000
+</p>
+
+<p class="mt-4 text-sm text-gray-600">
+White lily bouquet aesthetic dengan nuansa pure love dan timeless romance.
+</p>
+
+<button
+onclick="addToCart('White Romance',219000)"
+class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
++ Add To Cart
+
+</button>
+
+<button
+onclick="addToWishlist('White Romance')"
+class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+Save to Wishlist ♡
+
+</button>
+
+</div>
+</div>
+
+<div id="peony-kiss"
+data-category="anniversary"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+<div class="p-5">
+<img
+src="Peony.jpeg"
+class="w-full h-[250px] object-cover rounded-[25px]" />
+</div>
+
+<div class="px-6 pb-6">
+
+<h3 class="text-2xl font-black">
+Peony Kiss
+</h3>
+
+<p class="text-pink-500 font-bold mt-2">
+Rp249.000
+</p>
+
+<p class="mt-4 text-sm text-gray-600">
+Peony bouquet soft pink dengan style feminin dan sweet romantic feeling.
+</p>
+
+<button
+onclick="addToCart('Peony Kiss',249000)"
+class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
++ Add To Cart
+
+</button>
+
+<button
+onclick="addToWishlist('Peony Kiss')"
+class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+Save to Wishlist ♡
+
+</button>
+
+</div>
+</div>
+
+<div id="midnight-love"
+data-category="anniversary"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+<div class="p-5">
+<img
+src="Midnight.jpeg"
+class="w-full h-[250px] object-cover rounded-[25px]" />
+</div>
+
+<div class="px-6 pb-6">
+
+<h3 class="text-2xl font-black">
+Midnight Love
+</h3>
+
+<p class="text-pink-500 font-bold mt-2">
+Rp239.000
+</p>
+
+<p class="mt-4 text-sm text-gray-600">
+Dark tulip bouquet dengan vibes classy, mysterious, dan deep love aesthetic.
+</p>
+
+<button
+onclick="addToCart('Midnight Love',239000)"
+class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
++ Add To Cart
+
+</button>
+
+<button
+onclick="addToWishlist('Midnight Love')"
+class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+Save to Wishlist ♡
+
+</button>
+
+</div>
+</div>
+
+<!-- ================= WEDDING ================= -->
+
+<div id="pure-vows"
+data-category="wedding"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+<div class="p-5">
+<img
+src="Pure.jpeg"
+class="w-full h-[250px] object-cover rounded-[25px]" />
+</div>
+
+<div class="px-6 pb-6">
+
+<h3 class="text-2xl font-black">
+Pure Vows
+</h3>
+
+<p class="text-pink-500 font-bold mt-2">
+Rp289.000
+</p>
+
+<p class="mt-4 text-sm text-gray-600">
+White rose bouquet elegant untuk wedding dengan nuansa pure dan sacred.
+</p>
+
+<button
+onclick="addToCart('Pure Vows',289000)"
+class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
++ Add To Cart
+
+</button>
+
+<button
+onclick="addToWishlist('Pure Vows')"
+class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+Save to Wishlist ♡
+
+</button>
+
+</div>
+</div>
+
+<div id="elegant-orchid"
+data-category="wedding"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+<div class="p-5">
+<img
+src="Elegant.jpeg"
+class="w-full h-[250px] object-cover rounded-[25px]" />
+</div>
+
+<div class="px-6 pb-6">
+
+<h3 class="text-2xl font-black">
+Elegant Orchid
+</h3>
+
+<p class="text-pink-500 font-bold mt-2">
+Rp319.000
+</p>
+
+<p class="mt-4 text-sm text-gray-600">
+Orchid bouquet premium dengan style luxury wedding ala Italian florist.
+</p>
+
+<button
+onclick="addToCart('Elegant Orchid',319000)"
+class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
++ Add To Cart
+
+</button>
+
+<button
+onclick="addToWishlist('Elegant Orchid')"
+class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+Save to Wishlist ♡
+
+</button>
+
+</div>
+</div>
+
+<div id="dreamy-hydrangea"
+data-category="wedding"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+<div class="p-5">
+<img
+src="Dreamy.jpeg"
+class="w-full h-[250px] object-cover rounded-[25px]" />
+</div>
+
+<div class="px-6 pb-6">
+
+<h3 class="text-2xl font-black">
+Dreamy Hydrangea
+</h3>
+
+<p class="text-pink-500 font-bold mt-2">
+Rp299.000
+</p>
+
+<p class="mt-4 text-sm text-gray-600">
+Hydrangea bouquet soft blue dengan kesan dreamy dan romantic wedding vibes.
+</p>
+
+<button
+onclick="addToCart('Dreamy Hydrangea',299000)"
+class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
++ Add To Cart
+
+</button>
+
+<button
+onclick="addToWishlist('Dreamy Hydrangea')"
+class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+Save to Wishlist ♡
+
+</button>
+
+</div>
+</div>
+
+<div id="ivory-garden"
+data-category="wedding"
+class="product-card min-w-[320px] max-w-[320px] bg-white rounded-[35px] overflow-hidden shadow-xl border border-pink-100 snap-center">
+
+<div class="p-5">
+<img
+src="Ivory.jpeg"
+class="w-full h-[250px] object-cover rounded-[25px]" />
+</div>
+
+<div class="px-6 pb-6">
+
+<h3 class="text-2xl font-black">
+Ivory Garden
+</h3>
+
+<p class="text-pink-500 font-bold mt-2">
+Rp329.000
+</p>
+
+<p class="mt-4 text-sm text-gray-600">
+Ivory flower bouquet aesthetic dengan tampilan clean dan timeless elegance.
+</p>
+
+<button
+onclick="addToCart('Ivory Garden',329000)"
+class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl mt-6">
+
++ Add To Cart
+
+</button>
+
+<button
+onclick="addToWishlist('Ivory Garden')"
+class="w-full bg-white border border-pink-100 py-4 rounded-2xl mt-3">
+
+Save to Wishlist ♡
+
+</button>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- Explore Section -->
+<section id="custom" class="py-24 px-6">
+<div class="max-w-6xl mx-auto bg-white rounded-[45px] p-10 md:p-16 shadow-2xl border border-pink-100">
+
+<div class="text-center mb-14">
+<p class="uppercase tracking-[6px] text-pink-400 text-sm font-semibold">
+Custom Bouquet
+</p>
+
+<h2 class="text-5xl font-black mt-4">
+Create Your
+<br />
+Dream Bouquet 💐
+</h2>
+</div>
+
+<div class="grid md:grid-cols-2 gap-10">
+
+<div class="space-y-6">
+
+<!-- Jenis bunga -->
+<div>
+<label class="font-semibold">Flower Type</label>
+
+<select id="flowerType"
+class="w-full mt-3 border border-pink-100 rounded-2xl px-5 py-4">
+
+<option>Rose</option>
+<option>Tulip</option>
+<option>Sunflower</option>
+<option>Baby Breath</option>
+<option>Hydrangea</option>
+<option>Daisy</option>
+<option>Peony</option>
+<option>Carnation</option>
+<option>Lily</option>
+<option>Mixed Flower</option>
+
+</select>
+</div>
+
+<!-- Warna bunga -->
+<div>
+<label class="font-semibold">Flower Color</label>
+
+<select id="flowerColor"
+class="w-full mt-3 border border-pink-100 rounded-2xl px-5 py-4">
+
+<option>Soft Pink</option>
+<option>White</option>
+<option>Red</option>
+<option>Yellow</option>
+<option>Blue</option>
+<option>Purple</option>
+<option>Peach</option>
+<option>Cream</option>
+<option>Lavender</option>
+<option>Mixed Color</option>
+
+</select>
+</div>
+
+<!-- Wrapping -->
+<div>
+<label class="font-semibold">Wrapping Style</label>
+
+<select id="wrapping"
+class="w-full mt-3 border border-pink-100 rounded-2xl px-5 py-4">
+
+<option>Korean Style</option>
+<option>Italian Elegant</option>
+<option>Swiss Minimalist</option>
+<option>Vintage Brown</option>
+<option>Luxury Satin</option>
+<option>Transparent Wrap</option>
+<option>Pastel Wrap</option>
+<option>Black Elegant</option>
+
+</select>
+</div>
+
+<!-- Ukuran -->
+<div>
+<label class="font-semibold">Bouquet Size</label>
+
+<select id="size"
+class="w-full mt-3 border border-pink-100 rounded-2xl px-5 py-4">
+
+<option>Small</option>
+<option>Medium</option>
+<option>Large</option>
+<option>Extra Large</option>
+
+</select>
+</div>
+
+</div>
+
+<div class="space-y-6">
+
+<!-- Aksesoris -->
+<div>
+<label class="font-semibold">Accessories</label>
+
+<select id="accessories"
+class="w-full mt-3 border border-pink-100 rounded-2xl px-5 py-4">
+
+<option>Ribbon</option>
+<option>LED Light</option>
+<option>Pearl Decoration</option>
+<option>Butterfly Decoration</option>
+<option>Doll</option>
+<option>Chocolate</option>
+<option>None</option>
+
+</select>
+</div>
+
+<!-- Budget -->
+<div>
+<label class="font-semibold">Request Budget</label>
+
+<input
+id="budget"
+type="text"
+placeholder="Contoh: Rp150.000"
+class="w-full mt-3 border border-pink-100 rounded-2xl px-5 py-4"
+/>
+</div>
+
+<!-- Greeting -->
+<div>
+<label class="font-semibold">Greeting Card</label>
+
+<textarea
+id="greeting"
+placeholder="Tulis pesan spesial..."
+class="w-full mt-3 border border-pink-100 rounded-2xl px-5 py-4 h-36"
+></textarea>
+</div>
+
+<button
+onclick="customBouquet()"
+class="w-full bg-[#4b3b35] text-white py-5 rounded-2xl hover:bg-pink-400 transition shadow-xl">
+
+Chat Admin for Custom Bouquet
+
+</button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+  <!-- Testimonials -->
+ <section id="review" class="py-24 px-6 bg-[#fff3f6]">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16">
+        <p class="uppercase tracking-[6px] text-pink-400 text-sm font-semibold">
+          Customer Review
+        </p>
+
+        <h2 class="text-5xl font-black mt-4">
+          Loved by Many 💖
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-white rounded-[35px] p-8 shadow-xl border border-pink-100">
+          <p class="text-gray-600 leading-relaxed">
+            “Bouquetnya cantik banget, aesthetic parah kayak flower shop di Italia 😭🌸”
+          </p>
+
+          <div class="mt-6">
+            <h4 class="font-black">— Anindya</h4>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-[35px] p-8 shadow-xl border border-pink-100">
+          <p class="text-gray-600 leading-relaxed">
+            “Packaging rapih, bunganya fresh, dan tampilannya premium banget.”
+          </p>
+
+          <div class="mt-6">
+            <h4 class="font-black">— Celine</h4>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-[35px] p-8 shadow-xl border border-pink-100">
+          <p class="text-gray-600 leading-relaxed">
+            “Websitenya lucu dan bouquet customnya bagus bangettt 🤍”
+          </p>
+
+          <div class="mt-6">
+            <h4 class="font-black">— Michelle</h4>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Flower Meaning Section -->
+  <section id="meaning" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16">
+        <p class="uppercase tracking-[6px] text-pink-400 text-sm font-semibold">
+          Flower Meaning
+        </p>
+
+        <h2 class="text-5xl font-black mt-4">
+          Every Flower Has
+          <br />
+          A Beautiful Meaning 🌷
+        </h2>
+      </div>
+
+      <div class="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🎓</div>
+    <h3 class="text-2xl font-black">Rosy Achievement</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Melambangkan keberhasilan, pencapaian, dan rasa bangga atas perjuangan.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🌻</div>
+    <h3 class="text-2xl font-black">Golden Future</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Simbol masa depan cerah, harapan baru, dan energi positif.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">💐</div>
+    <h3 class="text-2xl font-black">Sweet Ceremony</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Menggambarkan momen spesial penuh kebahagiaan dan kenangan indah.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🌷</div>
+    <h3 class="text-2xl font-black">Blooming Success</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Simbol perkembangan, kesuksesan, dan awal perjalanan baru.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🌸</div>
+    <h3 class="text-2xl font-black">Tulip Dream</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Melambangkan kebahagiaan manis dan mimpi yang ingin diwujudkan.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🌼</div>
+    <h3 class="text-2xl font-black">Happy Daisy</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Simbol keceriaan, persahabatan, dan energi positif setiap hari.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">💗</div>
+    <h3 class="text-2xl font-black">Sweet Blossom</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Menggambarkan kelembutan, kasih sayang, dan kehangatan hati.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🍑</div>
+    <h3 class="text-2xl font-black">Peachy Bloom</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Simbol kebahagiaan sederhana dan momen hangat yang berharga.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">❤️</div>
+    <h3 class="text-2xl font-black">Eternal Love</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Melambangkan cinta abadi dan hubungan yang selalu bertahan.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🤍</div>
+    <h3 class="text-2xl font-black">White Romance</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Simbol cinta tulus, ketenangan, dan hubungan yang murni.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🌺</div>
+    <h3 class="text-2xl font-black">Peony Kiss</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Menggambarkan romance elegan dan kasih sayang penuh kelembutan.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🌙</div>
+    <h3 class="text-2xl font-black">Midnight Love</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Simbol cinta mendalam, misterius, dan penuh kehangatan.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">💍</div>
+    <h3 class="text-2xl font-black">Pure Vows</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Melambangkan janji suci, kesetiaan, dan cinta yang tulus.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🌿</div>
+    <h3 class="text-2xl font-black">Elegant Orchid</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Simbol kemewahan, elegance, dan keindahan yang timeless.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🩵</div>
+    <h3 class="text-2xl font-black">Dreamy Hydrangea</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Menggambarkan ketulusan, kedamaian, dan cinta yang lembut.
+    </p>
+  </div>
+
+  <div class="min-w-[300px] snap-center bg-white rounded-[30px] p-7 shadow-lg border border-pink-100 text-center hover:-translate-y-2 transition">
+    <div class="text-5xl mb-4">🤍</div>
+    <h3 class="text-2xl font-black">Ivory Garden</h3>
+    <p class="mt-3 text-gray-600 leading-relaxed">
+      Simbol keanggunan, kemurnian, dan kebahagiaan dalam cinta.
+    </p>
+  </div>
+
+</div>
+  </section>
+
+
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 px-6 scroll-mt-32">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-16">
+        <p class="uppercase tracking-[6px] text-pink-400 text-sm font-semibold">
+          FAQ
+        </p>
+
+        <h2 class="text-5xl font-black mt-4">
+          Frequently Asked
+          <br />
+          Questions 💌
+        </h2>
+      </div>
+
+      <div class="space-y-5">
+
+        <div class="bg-white rounded-[30px] p-7 shadow-lg border border-pink-100">
+          <h3 class="text-xl font-black">Apakah bunganya fresh?</h3>
+          <p class="mt-3 text-gray-600 leading-relaxed">
+            Semua bunga menggunakan fresh flower pilihan terbaik setiap hari.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[30px] p-7 shadow-lg border border-pink-100">
+          <h3 class="text-xl font-black">Bisa custom bouquet?</h3>
+          <p class="mt-3 text-gray-600 leading-relaxed">
+            Bisa banget! Kamu bisa pilih warna bunga, wrapping, dan style bouquet.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-[30px] p-7 shadow-lg border border-pink-100">
+          <h3 class="text-xl font-black">Apakah bisa same day delivery?</h3>
+          <p class="mt-3 text-gray-600 leading-relaxed">
+            Bisa untuk area tertentu dengan pengiriman instant dan same day.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- About Us -->
+<section id="about" class="py-24 px-6 bg-[#fff3f6] scroll-mt-32">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+    <img
+      src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=900&auto=format&fit=crop"
+      class="rounded-[40px] h-[500px] object-cover shadow-2xl"
+    />
+
+    <div>
+      <p class="uppercase tracking-[6px] text-pink-400 text-sm font-semibold">
+        About Us
+      </p>
+
+      <h2 class="text-5xl font-black mt-5 leading-tight">
+        More Than
+        <br />
+        Just Flowers 🌸
+      </h2>
+
+      <p class="mt-8 text-gray-600 leading-relaxed text-lg">
+  Fleuré Milano hadir untuk menghadirkan bouquet aesthetic dengan sentuhan elegan, manis, dan penuh makna di setiap momen spesial.
+</p>
+
+<p class="mt-5 text-gray-600 leading-relaxed text-lg">
+  Buat kami, bunga bukan hanya hadiah. Setiap bouquet membawa cerita, perasaan hangat, dan kenangan yang ingin disampaikan.
+</p>
+
+<p class="mt-5 text-gray-600 leading-relaxed text-lg">
+  Kami juga menerima custom bouquet sesuai warna favorit, tema acara, hingga budget yang kamu inginkan 🤍
+</p>
+    </div>
+
+  </div>
+</section>
+  <!-- Footer -->
+ 
+<!-- Checkout Modal -->
+<div id="checkoutModal"
+class="hidden fixed inset-0 z-[999] bg-black/40 backdrop-blur-sm overflow-y-auto">
+
+  <div class="min-h-screen flex items-center justify-center px-4 py-6">
+
+    <div class="bg-white rounded-[28px] w-full max-w-lg p-6 shadow-2xl relative">
+
+      <!-- Close -->
+      <button
+      onclick="closeCheckout()"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-pink-50 hover:bg-pink-100 text-2xl text-gray-500 flex items-center justify-center transition z-50">
+        ×
+      </button>
+
+      <!-- Title -->
+      <div class="mb-6">
+        <h2 class="text-3xl font-black text-[#4b3b35]">
+          Checkout Bouquet 🌸
+        </h2>
+
+        <p class="text-sm text-gray-500 mt-1">
+          Lengkapi detail pesanan bouquet kamu
+        </p>
+      </div>
+
+      <!-- Form -->
+      <div class="space-y-4">
+
+        <input
+          id="name"
+          type="text"
+          placeholder="Nama penerima"
+          class="w-full border border-pink-100 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-pink-200"
+        />
+
+      <input
+  type="tel"
+  placeholder="Nomor WhatsApp"
+  oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+  class="w-full border border-pink-100 rounded-2xl px-4 py-3 outline-none focus:ring-2 focus:ring-pink-200"
+/>
+
+        <textarea
+          id="address"
+          placeholder="Alamat lengkap"
+          class="w-full border border-pink-100 rounded-2xl px-4 py-3 h-24 outline-none focus:ring-2 focus:ring-pink-200"
+        ></textarea>
+
+      </div>
+
+      <!-- Delivery -->
+     <div class="grid grid-cols-2 gap-4 mt-4">
+
+  <select id="delivery"
+  onchange="updateShipping()"
+  class="border border-pink-100 rounded-2xl px-4 py-3 outline-none">
+
+    <option value="15000">Instant</option>
+    <option value="25000">Same Day</option>
+    <option value="40000">Regular</option>
+
+  </select>
+
+  <input
+    id="shipping"
+    type="text"
+    value="Rp15.000"
+    readonly
+    class="border border-pink-100 rounded-2xl px-4 py-3 outline-none bg-pink-50"
+  />
+
+</div>
+
+      <!-- Product -->
+      <div class="mt-6">
+
+        <h3 class="text-xl font-black text-[#4b3b35] mb-3">
+          Your Bouquet 💐
+        </h3>
+
+        <div id="checkoutProductList"
+        class="space-y-3 max-h-[180px] overflow-y-auto pr-1">
+        </div>
+
+      </div>
+
+      <!-- Payment -->
+      <div class="mt-5">
+
+        <label class="font-semibold text-sm block mb-2">
+          Payment Method
+        </label>
+
+        <select id="paymentMethod"
+        class="w-full border border-pink-100 rounded-2xl px-4 py-3 outline-none">
+
+          <option>Bayar di Toko</option>
+          <option>Bayar via WhatsApp</option>
+
+        </select>
+
+      </div>
+
+      <!-- Total -->
+      <div class="bg-pink-50 rounded-[24px] p-5 border border-pink-100 mt-6">
+
+        <div class="flex justify-between text-sm text-gray-600">
+          <span>Total Item</span>
+          <span id="checkoutItems">0 Bouquet</span>
+        </div>
+
+        <div class="flex justify-between mt-3 text-xl font-black text-[#4b3b35]">
+          <span>Total</span>
+          <span id="totalPrice">Rp0</span>
+        </div>
+
+      </div>
+
+      
+      <!-- Button -->
+      <button
+      onclick="checkoutOrder()"
+      class="w-full bg-[#4b3b35] text-white py-4 rounded-2xl font-semibold mt-6 hover:bg-pink-400 transition">
+
+        Checkout Sekarang
+
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+  <footer class="bg-[#4b3b35] text-white py-10 text-center">
+    <h2 class="text-3xl font-black">Fleuré Milano</h2>
+    <p class="text-white/70 mt-3">Fresh Flower Boutique 🌷</p>
+  </footer>
+
+  <script>
+function customBouquet() {
+
+const flowerType =
+document.getElementById("flowerType").value;
+
+const flowerColor =
+document.getElementById("flowerColor").value;
+
+const wrapping =
+document.getElementById("wrapping").value;
+
+const size =
+document.getElementById("size").value;
+
+const accessories =
+document.getElementById("accessories").value;
+
+const budget =
+document.getElementById("budget").value;
+
+const greeting =
+document.getElementById("greeting").value;
+
+const text = `Halo Admin
+
+Saya ingin custom bouquet
+
+ Flower Type: ${flowerType}
+ Flower Color: ${flowerColor}
+ Wrapping: ${wrapping}
+ Size: ${size}
+ Accessories: ${accessories}
+ Budget: ${budget}
+ Greeting Card: ${greeting}
+`;
+
+window.open(
+`https://wa.me/6289508957214?text=${encodeURIComponent(text)}`,
+"_blank"
+);
+
+}
+
+
+let cartItems = [];
+let wishlistItems = [];
+
+// =========================
+// ADD TO CART
+// =========================
+function addToCart(name, price) {
+
+  cartItems.push({
+    name,
+    price
+  });
+
+  updateCart();
+
+  alert(`${name} berhasil masuk ke cart 🌸`);
+}
+
+function updateCart() {
+
+  document.getElementById('cartBtn').innerText =
+    `Cart (${cartItems.length})`;
+
+  renderCheckoutItems();
+}
+
+// =========================
+// WISHLIST
+// =========================
+function addToWishlist(name) {
+
+  if (!wishlistItems.includes(name)) {
+
+    wishlistItems.push(name);
+
+    alert(`${name} masuk wishlist ♡`);
+  }
+
+  else {
+
+    alert(`Bouquet sudah ada di wishlist`);
+  }
+
+  renderWishlist();
+}
+
+function openWishlist() {
+
+  document.getElementById('wishlistModal')
+    .classList.remove('hidden');
+}
+
+function closeWishlist() {
+
+  document.getElementById('wishlistModal')
+    .classList.add('hidden');
+}
+
+function renderWishlist() {
+
+  const list =
+    document.getElementById('wishlistList');
+
+  list.innerHTML = '';
+
+  if (wishlistItems.length === 0) {
+
+    list.innerHTML = `
+      <p class="text-gray-500">
+        Wishlist masih kosong 🌸
+      </p>
+    `;
+
+    return;
+  }
+
+  wishlistItems.forEach(item => {
+
+    const targetId = item
+      .toLowerCase()
+      .replaceAll(' ', '-');
+
+    list.innerHTML += `
+      <button
+        onclick="goToProduct('${targetId}')"
+        class="w-full text-left bg-pink-50 rounded-2xl p-4 border border-pink-100 hover:bg-pink-100 transition"
+      >
+        ${item}
+      </button>
+    `;
+  });
+}
+
+// =========================
+// GO TO PRODUCT
+// =========================
+function goToProduct(id) {
+
+  closeWishlist();
+
+  const target =
+    document.getElementById(id);
+
+  if (target) {
+
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+    target.classList.add(
+      'ring-4',
+      'ring-pink-200'
+    );
+
+    setTimeout(() => {
+
+      target.classList.remove(
+        'ring-4',
+        'ring-pink-200'
+      );
+
+    }, 2000);
+  }
+}
+
+// =========================
+// CHECKOUT
+// =========================
+function openCheckout() {
+
+  document.getElementById('checkoutModal')
+    .classList.remove('hidden');
+
+  renderCheckoutItems();
+}
+
+function closeCheckout() {
+
+  document.getElementById('checkoutModal')
+    .classList.add('hidden');
+}
+
+function renderCheckoutItems() {
+
+  const container =
+    document.getElementById('checkoutProductList');
+
+  const totalText =
+    document.getElementById('totalPrice');
+
+  const totalItems =
+    document.getElementById('checkoutItems');
+
+  container.innerHTML = '';
+
+  let total = 0;
+
+  cartItems.forEach((item, index) => {
+
+    total += item.price;
+
+    container.innerHTML += `
+      <div class="flex items-center justify-between bg-pink-50 rounded-2xl p-4 border border-pink-100">
+
+        <div>
+          <h4 class="font-bold">${item.name}</h4>
+
+          <p class="text-sm text-gray-500">
+            Rp${item.price.toLocaleString('id-ID')}
+          </p>
+        </div>
+
+        <input
+          type="checkbox"
+          checked
+          class="checkout-item"
+          data-price="${item.price}"
+        />
+
+      </div>
+    `;
+  });
+
+  const shippingPrice =
+  parseInt(
+    document.getElementById('delivery').value
+  );
+
+const finalTotal =
+  total + shippingPrice;
+
+totalText.innerText =
+  `Rp${finalTotal.toLocaleString('id-ID')}`;
+
+  totalItems.innerText =
+    `${cartItems.length} Bouquet`;
+}
+
+// =========================
+// SHIPPING AUTO
+// =========================
+function updateShipping() {
+
+  const delivery =
+    document.getElementById('delivery');
+
+  const shipping =
+    document.getElementById('shipping');
+
+  const price =
+    parseInt(delivery.value);
+
+  shipping.value =
+    `Rp${price.toLocaleString('id-ID')}`;
+}
+// =========================
+// CHECKOUT RECEIPT
+// =========================
+function checkoutOrder() {
+
+  const payment =
+    document.getElementById('paymentMethod').value;
+
+  const name =
+    document.getElementById('name').value;
+
+  const address =
+    document.getElementById('address').value;
+
+  const deliveryText =
+    document.getElementById('delivery')
+    .options[
+      document.getElementById('delivery').selectedIndex
+    ].text;
+
+  const shippingPrice =
+    parseInt(
+      document.getElementById('delivery').value
+    );
+
+  const checkedItems =
+    document.querySelectorAll('.checkout-item:checked');
+
+  let total = 0;
+  let itemList = '';
+
+  checkedItems.forEach(item => {
+
+    const card =
+      item.parentElement;
+
+    const productName =
+      card.querySelector('h4').innerText;
+
+    const price =
+      parseInt(item.dataset.price);
+
+    total += price;
+
+    itemList += `
+      <div class="flex justify-between text-sm py-1">
+        <span>${productName}</span>
+        <span>Rp${price.toLocaleString('id-ID')}</span>
+      </div>
+    `;
+  });
+
+  const finalTotal =
+    total + shippingPrice;
+
+  document.getElementById('receiptItems')
+    .innerHTML = itemList;
+
+  document.getElementById('receiptTotal')
+    .innerText =
+    `Rp${finalTotal.toLocaleString('id-ID')}`;
+
+  document.getElementById('receiptPayment')
+    .innerText = payment;
+
+  document.getElementById('receiptName')
+    .innerText = name;
+
+  document.getElementById('receiptAddress')
+    .innerText = address;
+
+  document.getElementById('receiptDelivery')
+    .innerText = deliveryText;
+
+  document.getElementById('receiptShipping')
+    .innerText =
+    `Rp${shippingPrice.toLocaleString('id-ID')}`;
+
+  document.getElementById('receiptDate')
+    .innerText =
+    new Date().toLocaleString('id-ID');
+
+  document.getElementById('receiptModal')
+    .classList.remove('hidden');
+
+  if (payment === 'Bayar via WhatsApp') {
+
+    const message =
+      `Halo Fleuré Milano 🌸%0A%0ASaya ingin checkout bouquet.%0ATotal: Rp${finalTotal.toLocaleString('id-ID')}`;
+
+    window.open(
+      `https://wa.me/6289508957214?text=${message}`,
+      '_blank'
+    );
+  }
+}
+
+// =========================
+// FILTER
+// =========================
+function filterProducts(category, button) {
+
+  const products =
+    document.querySelectorAll('.product-card');
+
+  const buttons =
+    document.querySelectorAll('.filter-btn');
+
+  buttons.forEach(btn => {
+
+    btn.classList.remove(
+      'bg-[#4b3b35]',
+      'text-white'
+    );
+
+    btn.classList.add(
+      'bg-white',
+      'border',
+      'border-pink-100'
+    );
+  });
+
+  button.classList.remove('bg-white');
+
+  button.classList.add(
+    'bg-[#4b3b35]',
+    'text-white'
+  );
+
+  products.forEach(product => {
+
+    if (
+      category === 'all' ||
+      product.dataset.category === category
+    ) {
+
+      product.style.display = 'block';
+    }
+
+    else {
+
+      product.style.display = 'none';
+    }
+  });
+}
+function closeReceipt() {
+
+  document.getElementById('receiptModal')
+    .classList.add('hidden');
+}
+
+</script>
+<!-- Wishlist Modal -->
+<div id="wishlistModal"
+class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center px-4">
+
+  <div class="bg-white rounded-[35px] max-w-lg w-full p-8 shadow-2xl relative">
+
+    <button onclick="closeWishlist()"
+    class="absolute top-5 right-5 text-2xl text-gray-400">
+      ×
+    </button>
+
+    <h2 class="text-3xl font-black">
+      Wishlist ♡
+    </h2>
+
+    <div id="wishlistList"
+    class="mt-6 space-y-4"></div>
+
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div id="receiptModal"
+class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[1000] flex items-center justify-center px-4">
+
+  <div class="bg-white rounded-[24px] w-[320px] p-5 shadow-2xl text-sm">
+
+    <h2 class="text-xl font-black mb-4 text-center">
+      Payment Receipt 🌸
+    </h2>
+
+    <div id="receiptItems"
+    class="space-y-2 text-gray-700"></div>
+
+    <div class="border-t mt-4 pt-4">
+
+      <div class="flex justify-between font-bold">
+        <span>Total</span>
+        <span id="receiptTotal">Rp0</span>
+      </div>
+
+      <div class="flex justify-between mt-2 text-sm">
+        <span>Payment</span>
+        <span id="receiptPayment"></span>
+      </div>
+<div class="border-t mt-4 pt-4 space-y-2 text-gray-600">
+
+  <div class="flex justify-between">
+    <span>Nama</span>
+    <span id="receiptName"></span>
+  </div>
+
+  <div class="flex justify-between">
+    <span>Delivery</span>
+    <span id="receiptDelivery"></span>
+  </div>
+
+  <div class="flex justify-between">
+    <span>Shipping</span>
+    <span id="receiptShipping"></span>
+  </div>
+
+  <div class="flex justify-between">
+    <span>Date</span>
+    <span id="receiptDate"></span>
+  </div>
+
+  <div class="mt-2">
+    <p class="font-semibold">Address</p>
+
+    <p id="receiptAddress" class="text-sm text-gray-500 mt-1"></p>
+  </div>
+
+</div>
+    </div>
+
+    <button onclick="closeReceipt()"
+    class="w-full bg-[#4b3b35] text-white py-3 rounded-2xl mt-5">
+      Close
+    </button>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+</body>
+</html>
